@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: clever-jones-ff55622fe3-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: clever-jones-ff55622fe3
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

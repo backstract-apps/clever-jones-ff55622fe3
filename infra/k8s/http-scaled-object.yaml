@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: clever-jones-ff55622fe3-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-386b9b-coll-68e112701d6c4e7aa41e46d16c950441/ # e.g. /infallible-naveen-... clever-jones-ff55622fe3/
+  scaleTargetRef:
+    name: clever-jones-ff55622fe3-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: clever-jones-ff55622fe3-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
